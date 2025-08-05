@@ -1,0 +1,642 @@
+﻿<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heted 7 Apartman - Brief Kérdőív</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            border-left: 4px solid #4a7c59;
+            padding-left: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            color: #2c5530;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #444;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input[type="text"], 
+        input[type="email"], 
+        input[type="number"],
+        input[type="date"],
+        textarea, 
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        input:focus, 
+        textarea:focus, 
+        select:focus {
+            outline: none;
+            border-color: #4a7c59;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+        
+        .radio-item:hover, .checkbox-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .radio-item input, .checkbox-item input {
+            width: auto;
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        
+        .range-group {
+            margin: 15px 0;
+        }
+        
+        .range-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .range-item label {
+            flex: 1;
+            margin-right: 15px;
+        }
+        
+        input[type="range"] {
+            width: 200px;
+            margin: 0 15px;
+        }
+        
+        .range-value {
+            font-weight: bold;
+            color: #4a7c59;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .submit-section {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 40px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4a7c59 0%, #2c5530 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #e1e8ed;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a7c59, #2c5530);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .container { margin: 10px; }
+            .header { padding: 30px 20px; }
+            .form-content { padding: 30px 20px; }
+            .range-item { flex-direction: column; gap: 10px; }
+            input[type="range"] { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🏔️ Heted 7 Apartman</h1>
+            <p>Brief Kérdőív - Weboldal és Digitális Jelenlét Tervezése</p>
+        </div>
+        
+        <form class="form-content" id="briefForm" action="https://formspree.io/f/mjkoardr" method="POST">
+            
+            <!-- SZEKCIÓ 1: Üzleti vízió -->
+            <div class="section">
+                <h2 class="section-title">1. Üzleti Vízió és Pozicionálás</h2>
+                
+                <div class="question">
+                    <label class="question-label">Mi a Heted 7 egyedi értékajánlata? (1-2 mondat) <span class="required">*</span></label>
+                    <textarea name="value_proposition" required placeholder="Írjátok le, hogy mi teszi különlegessé a Heted 7-et..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Milyen érzést szeretnétek kelteni a vendégekben? <span class="required">*</span></label>
+                    <textarea name="desired_feeling" required placeholder="Milyen érzelmeket, hangulatot szeretnétek átadni..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">3 kulcsszó, ami jellemzi az élményt <span class="required">*</span></label>
+                    <input type="text" name="keywords" required placeholder="pl. családi, luxus, természetközeli">
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Van inspiráló szálláshelyed/weboldal?</label>
+                    <textarea name="inspiration" placeholder="Melyik tetszik és miért..."></textarea>
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 2: Célcsoport -->
+            <div class="section">
+                <h2 class="section-title">2. Célcsoport és Vendégprofil</h2>
+                
+                <div class="question">
+                    <label class="question-label">Írjátok le az ideális vendégcsoportot <span class="required">*</span></label>
+                    <textarea name="target_group" required placeholder="Kor, családi helyzet, jövedelmi szint, érdeklődési kör..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Honnan jönnek a vendégek? <span class="required">*</span></label>
+                    <input type="text" name="guest_origin" required placeholder="Budapest, vidéki nagyvárosok, külföld...">
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Milyen alkalomból jönnek? (több válasz lehetséges)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="occasions" value="family_celebration">
+                            <label>Családi ünnep</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="occasions" value="friend_gathering">
+                            <label>Baráti összejövetel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="occasions" value="corporate">
+                            <label>Céges rendezvény</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="occasions" value="birthday">
+                            <label>Születésnap/évforduló</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="occasions" value="weekend">
+                            <label>Hétvégi kikapcsolódás</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 3: Weboldal funkciók -->
+            <div class="section">
+                <h2 class="section-title">3. Weboldal Funkciók Prioritása</h2>
+                <p style="margin-bottom: 20px; color: #666;">Értékeljétek 1-10-ig, mennyire fontosak az alábbi elemek:</p>
+                
+                <div class="range-group">
+                    <div class="range-item">
+                        <label>Online foglalási rendszer</label>
+                        <input type="range" name="booking_system" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="range-item">
+                        <label>Részletes fotógaléria</label>
+                        <input type="range" name="photo_gallery" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="range-item">
+                        <label>Videó bemutató</label>
+                        <input type="range" name="video_presentation" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="range-item">
+                        <label>Árazási kalkulátor</label>
+                        <input type="range" name="price_calculator" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="range-item">
+                        <label>Helyi programajánlók</label>
+                        <input type="range" name="local_programs" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                    <div class="range-item">
+                        <label>Vendég vélemények</label>
+                        <input type="range" name="reviews" min="1" max="10" value="5" oninput="updateRangeValue(this)">
+                        <span class="range-value">5</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Hogyan zajlik most a foglalás? <span class="required">*</span></label>
+                    <textarea name="current_booking" required placeholder="Telefon, email, személyesen..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Online fizetés szükségessége <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="online_payment" value="full_online" required>
+                            <label>Igen, teljes összeg online</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="online_payment" value="deposit_online">
+                            <label>Igen, foglaló online, többi helyben</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="online_payment" value="no_payment">
+                            <label>Nem, elég a foglalás rögzítése</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="online_payment" value="uncertain">
+                            <label>Bizonytalan vagyok</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 4: Design -->
+            <div class="section">
+                <h2 class="section-title">4. Vizuális Világ és Design</h2>
+                
+                <div class="question">
+                    <label class="question-label">Színvilág preferencia <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="color_scheme" value="natural" required>
+                            <label>Természetes, földes tónusok (barna, bézs, zöld)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="color_scheme" value="modern">
+                            <label>Friss, modern színek (fehér, szürke, kék)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="color_scheme" value="warm">
+                            <label>Meleg, otthonos árnyalatok (narancssárga, bordó, arany)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="color_scheme" value="elegant">
+                            <label>Elegáns, semleges paletta (fekete, fehér, ezüst)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Design stílus <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="design_style" value="rustic" required>
+                            <label>Rusztikus, falusi hangulat</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="design_style" value="minimalist">
+                            <label>Modern, minimalista design</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="design_style" value="hotel_like">
+                            <label>Elegáns, hotel-szerű megjelenés</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="design_style" value="family_friendly">
+                            <label>Családbarát, játékos elemekkel</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="design_style" value="organic">
+                            <label>Természetközeli, organikus formák</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Inspiráló design példák</label>
+                    <textarea name="design_inspiration" placeholder="Van olyan weboldal designja, ami tetszik? Miért?"></textarea>
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 5: Kommunikáció -->
+            <div class="section">
+                <h2 class="section-title">5. Kommunikáció és Hangvétel</h2>
+                
+                <div class="question">
+                    <label class="question-label">Megszólítás stílusa <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="communication_style" value="friendly_informal" required>
+                            <label>Családias, barátságos tegezés</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="communication_style" value="professional_formal">
+                            <label>Professzionális, tisztelettudó magázás</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="communication_style" value="natural_relaxed">
+                            <label>Természetes, oldott hangnem</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="communication_style" value="elegant_refined">
+                            <label>Elegáns, kifinomult stílus</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Fő üzenet <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="main_message" value="perfect_for_families" required>
+                            <label>"Tökéletes hely nagy családoknak"</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_message" value="luxury_in_nature">
+                            <label>"Luxus a természet ölelésében"</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_message" value="friendship_deepens">
+                            <label>"Ahol a barátságok mélyülnek"</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_message" value="unforgettable_experiences">
+                            <label>"Felejthetetlen közös élmények"</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Egyedi fő üzenet (ha van)</label>
+                    <input type="text" name="custom_message" placeholder="Saját üzenet megfogalmazás...">
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 6: Költségvetés és időzítés -->
+            <div class="section">
+                <h2 class="section-title">6. Költségvetés és Időzítés</h2>
+                
+                <div class="question">
+                    <label class="question-label">Költségvetési keret <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="budget" value="500k-1m" required>
+                            <label>500.000 - 1.000.000 Ft</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="budget" value="1m-2m">
+                            <label>1.000.000 - 2.000.000 Ft</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="budget" value="2m-3m">
+                            <label>2.000.000 - 3.000.000 Ft</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="budget" value="3m+">
+                            <label>3.000.000 Ft felett</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Tervezett launch dátum</label>
+                    <input type="date" name="launch_date">
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Van-e határidő? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="deadline" value="season_start" required>
+                            <label>Igen, szezon kezdetére kell</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="deadline" value="other_urgent">
+                            <label>Igen, egyéb okból sürgős</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="deadline" value="no_deadline">
+                            <label>Nincs konkrét dátum</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="deadline" value="flexible">
+                            <label>Rugalmasan kezelhető</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Főszezontok időszaka</label>
+                    <input type="text" name="high_season" placeholder="pl. június-augusztus, téli hónapok...">
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 7: Kiegészítő szolgáltatások -->
+            <div class="section">
+                <h2 class="section-title">7. Kiegészítő Szolgáltatások</h2>
+                
+                <div class="question">
+                    <label class="question-label">Milyen extra szolgáltatások érdekelnek? (több válasz lehetséges)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="marketing_campaigns">
+                            <label>Marketing kampányok</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="seo">
+                            <label>Keresőoptimalizálás (SEO)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="social_media">
+                            <label>Közösségi média stratégia</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="newsletter">
+                            <label>Newsletter rendszer</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="booking_integration">
+                            <label>Booking.com integráció</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="extra_services" value="none">
+                            <label>Nincs igény kiegészítőkre</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Jövőbeli tervek</label>
+                    <textarea name="future_plans" placeholder="Hogyan képzelitek a Heted 7 jövőjét 2-3 év múlva?"></textarea>
+                </div>
+            </div>
+            
+            <!-- SZEKCIÓ 8: Nyitott kérdések -->
+            <div class="section">
+                <h2 class="section-title">8. Egyéb Megjegyzések</h2>
+                
+                <div class="question">
+                    <label class="question-label">Fontos szempontok</label>
+                    <textarea name="important_aspects" placeholder="Van-e olyan funkció, amit máshol láttatok és tetszett?"></textarea>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Egyéb megjegyzések</label>
+                    <textarea name="other_comments" placeholder="Bármit leírhattok, ami fontos számotokra, de nem szerepelt a fenti kérdések között..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Elküldés -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">📤 Kérdőív Elküldése</button>
+                <p style="margin-top: 15px; color: #666;">Köszönjük a részletes válaszokat!</p>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // Progress bar frissítés
+        function updateProgress() {
+            const form = document.getElementById('briefForm');
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            const filled = Array.from(inputs).filter(input => {
+                if (input.type === 'radio') {
+                    return form.querySelector(`input[name="${input.name}"]:checked`);
+                }
+                return input.value.trim() !== '';
+            }).length;
+            
+            const progress = (filled / inputs.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        // Range slider értékek frissítése
+        function updateRangeValue(slider) {
+            const valueSpan = slider.nextElementSibling;
+            valueSpan.textContent = slider.value;
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('briefForm');
+            
+            // Progress követés
+            form.addEventListener('change', updateProgress);
+            form.addEventListener('input', updateProgress);
+            
+            // Range sliderek inicializálása
+            const rangeInputs = document.querySelectorAll('input[type="range"]');
+            rangeInputs.forEach(updateRangeValue);
+            
+            // Form beküldés - most már élesben működik
+            form.addEventListener('submit', function(e) {
+                // Formspree automatikusan kezeli
+                console.log('Form elküldve Formspree-nek');
+            });
+            
+            updateProgress();
+        });
+        
+        // Smooth scroll szekciókhoz
+        document.querySelectorAll('.section-title').forEach(title => {
+            title.style.cursor = 'pointer';
+            title.addEventListener('click', function() {
+                this.parentElement.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
